@@ -1,4 +1,4 @@
-# Darb Fares and Refunds Assistant
+# Darb Fares and Refunds Assistant – SDAIA Academy
 
 A bilingual (Arabic / English) customer service assistant for **Darb Transit** riders. It answers questions about fares, fare caps, concessions and refunds, checks trip status, decides refund eligibility **in Python**, and prepares complaint tickets after explicit confirmation.
 
@@ -6,7 +6,11 @@ A bilingual (Arabic / English) customer service assistant for **Darb Transit** r
 
 ![Workflow](docs/images/workflow.png)
 
-## Project overview
+## Project Overview
+
+Riders ask Darb about fares and refunds in free Arabic or English. The assistant answers from the official policies with citations, extracts the complaint into a structured form, decides refund eligibility with rules written in Python, and calls the official Darb services through tools. The model explains; the code decides.
+
+## Features
 
 - **RAG over official policies:** P01–P05, P12 and P13 (Arabic and English) are loaded section by section, embedded and stored in ChromaDB. Answers cite section IDs such as `[P03.1]`. The superseded P31 is never loaded or cited.
 - **Structured output:** a Pydantic `Complaint` schema extracts `intent`, `category`, `route`, `date`, `refund_requested`, `ticket_requested`, `announced_24h` and `next_trip_minutes`. The schema has no eligibility field.
@@ -15,7 +19,7 @@ A bilingual (Arabic / English) customer service assistant for **Darb Transit** r
 - **Agent:** a LangChain `create_agent` agent chooses between `search_policies` and `process_trip_request`. Ticket creation stays behind explicit confirmation (`confirm_ticket=True`) and is never triggered by the model.
 - **Safety:** personal data is masked with `darb.mask_pii`, prompt-injection text is blocked with `darb.instruction_like`, and the API key is read from Colab Secrets.
 
-## Workflow
+## System Workflow
 
 ```
 Rider question
@@ -30,7 +34,7 @@ Rider question
 
 ![Architecture](docs/images/architecture.png)
 
-## Technologies
+## Technologies Used
 
 | Part | Tool |
 |---|---|
@@ -42,7 +46,7 @@ Rider question
 | Official data | `labs/darb.py`, `labs/data/` from [SDAIAAcademy/ae-203](https://github.com/SDAIAAcademy/ae-203) |
 | UI (optional) | Gradio |
 
-## Setup and run
+## Setup and Run
 
 1. Open `notebook/Darb_Fares_Refunds_Capstone.ipynb` in Google Colab.
 2. Add your Groq key in **Colab Secrets** (key icon) with the name `GROQ_API_KEY` and enable notebook access. The key is never written in the notebook.
@@ -71,7 +75,7 @@ Rider question
 
 **Cost per 1,000 requests:** _fill from `cost_estimate.csv` (measured token use × Groq prices, with the date checked)._
 
-## Repository layout
+## Repository Structure
 
 ```
 darb-fares-refunds-assistant/
@@ -91,7 +95,7 @@ The official Darb files (`labs/darb.py`, `labs/data/`) are cloned by the noteboo
 - The LLM judge is approximate and can vary between runs.
 - Demo tickets are created in memory only.
 
-## Future improvements
+## Future Improvements
 
 - Add conversation memory and human-in-the-loop approval for ticket creation.
 - Hybrid search (BM25 + embeddings) and a larger evaluation set (40+ cases).
@@ -100,6 +104,6 @@ The official Darb files (`labs/darb.py`, `labs/data/`) are cloned by the noteboo
 
 ## Acknowledgment
 
-This project was developed as part of the Developing Generative AI Solutions (AE-203) training program at SDAIA Academy.
+This project was developed as part of the Developing Generative AI Solutions (AE-203) training program at [SDAIA Academy](https://sdaiaacademy.github.io/ae-203/).
 
-SDAIA Academy on GitHub: https://github.com/SDAIAAcademy · Course repository: https://github.com/SDAIAAcademy/ae-203
+SDAIA Academy on GitHub: https://github.com/SDAIAAcademy
